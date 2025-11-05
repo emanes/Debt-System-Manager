@@ -8,7 +8,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        dd(config(globals.ACTION_TYPES));
+        //xdd(config(globals.ACTION_TYPES));
 
         return inertia('User/Dashboard');
     }

@@ -18,7 +18,6 @@ class DebtController extends Controller
     public function index()
     {
         try {
-            // Get all debts from the database. format each one to include customer name
             $debts = Debt::with(['customer', 'latestAction', 'partner'])->latest()->get()->map(function ($debt) {
                 $partner = $debt->partner;
                 $latestAction = $debt->latestAction;
@@ -76,7 +75,18 @@ class DebtController extends Controller
      */
     public function edit(Debt $debt)
     {
-        //
+        try {
+            $debtEdit = Debt::with(['customer', 'actions', 'partner'])
+                ->where('id', $debt->id)
+                ->first()
+                ->toArray();
+
+            return inertia('Debt/Edit', [
+                'debt' => $debtEdit
+            ]);
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     /**
@@ -84,8 +94,22 @@ class DebtController extends Controller
      */
     public function update(Request $request, Debt $debt)
     {
-        //
+        try {
+            $validated = $request->validate([
+                'is_paid' => 'required|boolean',
+                'description' => 'nullable|string|max:1000',
+            ]);
+
+            $debt->update($validated);
+
+            return redirect()
+                ->route('debts.edit', $debt->id)
+                ->with('success', 'Debt updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
+
 
     /**
      * Remove the specified resource from storage.

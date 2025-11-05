@@ -34,6 +34,10 @@ Route::middleware('auth:sanctum')->group(function () {
         'customers' => CustomerController::class,
         'debts' => DebtController::class,
     ]);
+    Route::prefix('debts')->group(function () {
+        Route::put('/{id}/edit', [DebtController::class, 'edit']);
+    });
+
 });
 
 Route::get('/', [IndexController::class, 'index'])->name('index');
