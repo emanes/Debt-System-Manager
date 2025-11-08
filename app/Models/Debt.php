@@ -13,6 +13,8 @@ class Debt extends Model
 
     protected $fillable = [
         'customer_id',
+        'partner_id',
+        'external_id',
         'description',
         'amount',
         'due_date',

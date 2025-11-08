@@ -13,7 +13,7 @@
     <div class="p-4 sm:ml-64">
         <div class="flex flex-col p-4 mt-4 rounded-lg shadow">
             <div class="inline-flex items-center justify-between my-6">
-                <h1 class="text-xl font-bold text-slate-500">Debts List</h1>
+                <h1 class="text-xl font-bold text-slate-500">{{ title }}</h1>
                 <Link href="/debts/create">
                 <div
                     class="rounded-lg text-white text-center bg-green-500 hover:bg-green-400 transition duration-200 shadow px-3 py-1">
@@ -27,9 +27,10 @@
                 <span class="col-span-1 font-semibold text-slate-500">Amount</span>
                 <span class="col-span-1 font-semibold text-slate-500">Customer</span>
                 <span class="col-span-3 font-semibold text-slate-500">Detail</span>
-                <span class="col-span-1 font-semibold text-slate-500">Date</span>
-                <span class="col-span-3 font-semibold text-slate-500">Last Action</span>
-                <span class="col-span-2 font-semibold text-slate-500 flex flex-row justify-end">Actions</span>
+                <span class="col-span-2 font-semibold text-slate-500">Due Date</span>
+                <span class="col-span-2 font-semibold text-slate-500">Last Action</span>
+                <span class="col-span-1 font-semibold text-slate-500 flex flex-row justify-end">Status</span>
+                <span class="col-span-1 font-semibold text-slate-500 flex flex-row justify-end">Actions</span>
             </div>
 
             <div class="flex flex-col gap-3 items-center justify-center p-4 rounded-b-xl bg-slate-100 shadow">
@@ -45,4 +46,5 @@ import DebtListElement from '@/Pages/Debt/Components/DebtListElement.vue';
 
 const page = usePage();
 const debts = page.props.debts;
+const title = page.props.title;
 </script>

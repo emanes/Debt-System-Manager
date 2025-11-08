@@ -9,64 +9,32 @@
                         :class="statusColor"
                         title="Debt status"
                     ></span>
-                    <span class="text-sm text-slate-500">
-                        {{ daysSinceDue }} days
-                    </span>
+                    <span class="text-sm text-slate-500">{{ daysSinceDue }} days</span>
                 </h1>
+            </div>
 
+            <div class="grid grid-cols-3 gap-6 mb-8">
+
+                <!-- Customer -->
+                <div class="p-4 bg-slate-100 rounded-xl shadow">
+                    <h2 class="text-lg font-semibold text-slate-600 mb-3">Customer Info</h2>
+                    <p><b>Name:</b> {{ form.customer.first_name }} {{ form.customer.last_name }}</p>
+                    <p><b>Email:</b> {{ form.customer.email }}</p>
+                    <p><b>Phone:</b> {{ form.customer.phone }}</p>
+                    <p><b>Address:</b> {{ form.customer.address }}</p>
+                </div>
+
+                <!-- Partner -->
+                <div class="p-4 bg-slate-100 rounded-xl shadow">
+                    <h2 class="text-lg font-semibold text-slate-600 mb-3">Partner Info</h2>
+                    <p><b>Name:</b> {{ form.partner.name }}</p>
+                    <p><b>Email:</b> {{ form.partner.mail }}</p>
+                    <p><b>Phone:</b> {{ form.partner.phone }}</p>
+                    <p><b>Reference:</b> {{ form.partner.ref_name }} {{ form.partner.ref_surname }}</p>
+                </div>
             </div>
 
             <form @submit.prevent="updateDebt" class="space-y-6">
-                <!-- Customer Info -->
-                <div class="rounded-xl bg-slate-100 p-4 shadow">
-                    <h2 class="text-lg font-semibold text-slate-600 mb-3">Customer Info</h2>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm text-gray-500">First Name</label>
-                            <input type="text" v-model="form.customer.first_name" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-500">Last Name</label>
-                            <input type="text" v-model="form.customer.last_name" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-500">Email</label>
-                            <input type="email" v-model="form.customer.email" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-500">Phone</label>
-                            <input type="text" v-model="form.customer.phone" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div class="col-span-2">
-                            <label class="block text-sm text-gray-500">Address</label>
-                            <textarea v-model="form.customer.address" disabled class="w-full h-20 px-3 py-2 rounded-lg shadow bg-gray-50 resize-none"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Partner Info -->
-                <div class="rounded-xl bg-slate-100 p-4 shadow">
-                    <h2 class="text-lg font-semibold text-slate-600 mb-3">Partner Info</h2>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm text-gray-500">Name</label>
-                            <input type="text" v-model="form.partner.name" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-500">Email</label>
-                            <input type="text" v-model="form.partner.mail" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-500">Phone</label>
-                            <input type="text" v-model="form.partner.phone" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                        <div>
-                            <label class="block text-sm text-gray-500">Reference</label>
-                            <input type="text" :value="`${form.partner.ref_name} ${form.partner.ref_surname}`" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Debt Editable Fields -->
                 <div class="rounded-xl bg-slate-100 p-4 shadow">
                     <h2 class="text-lg font-semibold text-slate-600 mb-3">Debt Info</h2>
@@ -84,6 +52,10 @@
                             <label for="isPaid" class="font-medium text-slate-600">Is Paid</label>
                         </div>
                         <div class="col-span-3">
+                            <label class="block text-sm text-gray-500">External Id</label>
+                            <input type="text" v-model="form.external_id" disabled class="w-full px-3 py-2 rounded-lg shadow bg-gray-50" />
+                        </div>
+                        <div class="col-span-3">
                             <label class="block text-sm text-gray-500">Description</label>
                             <textarea v-model="form.description" class="w-full h-20 px-3 py-2 rounded-lg shadow resize-none"></textarea>
                         </div>
@@ -98,12 +70,15 @@
             </form>
 
             <!-- Actions -->
-            <div class="mt-10">
+            <div class="mt-10 bg-gray-50">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-lg font-semibold text-slate-600">Actions History</h2>
-                    <button class="px-4 py-1 text-sm bg-green-500 text-white rounded-lg shadow hover:bg-green-400">
+                    <Link
+                        :href="`/actions/${form.id}/create`"
+                        class="px-4 py-1 text-sm bg-green-500 text-white rounded-lg shadow hover:bg-green-400 transition"
+                    >
                         New Action
-                    </button>
+                    </Link>
                 </div>
 
                 <div class="overflow-x-auto rounded-lg shadow">
@@ -137,12 +112,14 @@
 <script setup>
 import { useForm, usePage } from '@inertiajs/vue3'
 import { computed } from 'vue'
+import { Link } from '@inertiajs/vue3'
 
 const page = usePage()
 const debt = page.props.debt
 
 const form = useForm({
     id: debt.id,
+    external_id: debt.external_id,
     description: debt.description,
     amount: debt.amount,
     due_date: debt.due_date,
@@ -154,10 +131,7 @@ const form = useForm({
 
 const formattedAmount = computed(() => {
     if (!form.amount) return ''
-    return new Intl.NumberFormat('it-IT', {
-        style: 'currency',
-        currency: 'EUR'
-    }).format(form.amount)
+    return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(form.amount)
 })
 
 const statusColor = computed(() => {
@@ -174,7 +148,6 @@ const daysSinceDue = computed(() => {
     const due = new Date(form.due_date)
     return Math.floor((today - due) / (1000 * 60 * 60 * 24))
 })
-
 
 const updateDebt = () => {
     form.put(`/debts/${form.id}`)

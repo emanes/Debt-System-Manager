@@ -1,19 +1,54 @@
 <template>
-    <button data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar"
-        type="button"
-        class="inline-flex items-center p-2 mt-2 ml-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
-        <span class="sr-only">Open sidebar</span>
-        <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <path clip-rule="evenodd" fill-rule="evenodd"
-                d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z">
-            </path>
-        </svg>
-    </button>
+    <div class="p-6 sm:ml-64">
+        <h1 class="text-xl font-bold text-slate-700 mb-6">Dashboard</h1>
 
-    <div class="p-4 sm:ml-64">
-        <div class="flex flex-col gap-4 p-4 rounded-lg dark:border-gray-700">
-            <h1 class="text-xl font-bold text-slate-500">Dashboard</h1>
-            asasd
+        <div class="grid grid-cols-12 bg-slate-300 p-4 rounded-t-sm font-semibold text-slate-600">
+            <span class="col-span-2">Customer</span>
+            <span class="col-span-2">Partner</span>
+            <span class="col-span-1">Amount</span>
+            <span class="col-span-1">Overdue date</span>
+            <span class="col-span-1">Overdue days</span>
+            <span class="col-span-3">Suggested Action</span>
+            <span class="col-span-2 text-right">Apply</span>
+        </div>
+
+        <div class="flex flex-col gap-3 bg-slate-100 p-4 rounded-b-sm shadow">
+            <div
+                v-for="d in debts"
+                :key="d.id"
+                class="grid grid-cols-12 items-center bg-white p-4 rounded shadow hover:bg-gray-50 transition"
+            >
+                <span class="col-span-2 text-slate-700">{{ d.customerName }}</span>
+                <span class="col-span-2 text-slate-700">{{ d.partnerName }}</span>
+                <span class="col-span-1 text-slate-700">{{ d.amount }}</span>
+                <span class="col-span-1 text-slate-700">{{ d.dueDate }}</span>
+                <span class="col-span-1 flex items-center gap-2 text-slate-700">
+                  <span class="w-3 h-3 rounded-full"
+                      :class="{
+                          'bg-red-500': d.suggestion.action === 'ESCALATE_LEGAL',
+                          'bg-yellow-400': d.suggestion.action === 'OFFER_PAYMENT_PLAN',
+                          'bg-green-500': d.suggestion.action === 'SEND_REMINDER',
+                    }">
+                  </span>{{ d.daysOverdue }} days
+                </span>
+
+                <span class="col-span-3 text-slate-700">
+                    <b>{{ d.suggestion.action }}</b>
+                    <br />
+                    <span class="text-xs text-slate-500">{{ d.suggestion.reason }}</span>
+                </span>
+                <div class="col-span-2 flex flex-row gap-5 items-center justify-end pt-1 text-blue-400">
+                    <Link :href="`/actions/${d.id}/create`">Apply</Link>
+                </div>
+
+            </div>
         </div>
     </div>
 </template>
+
+<script setup>
+import {usePage, router, Link} from '@inertiajs/vue3'
+
+const debts = usePage().props.debts
+
+</script>
