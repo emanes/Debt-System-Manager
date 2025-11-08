@@ -6,12 +6,6 @@
             </Link>
 
             <div v-if="!page.props.user" class="flex flex-row gap-2">
-                <Link href="/register">
-                <h1
-                    class="rounded-full text-slate-600 bg-gray-50 hover:bg-gray-100 tracking-tight text-md shadow-md px-4 py-1">
-                    Sign up
-                </h1>
-                </Link>
                 <Link href="/login">
                 <h1
                     class="rounded-full text-slate-100 bg-slate-500 hover:bg-slate-600 tracking-tight text-md shadow-md px-4 py-1">

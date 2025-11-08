@@ -13,17 +13,17 @@
     <div class="p-4 sm:ml-64">
         <div class="flex flex-col p-4 mt-4 rounded-lg shadow">
             <div class="inline-flex items-center justify-between my-6">
-                <h1 class="text-xl font-bold text-slate-500">MÜŞTERİLER</h1>
+                <h1 class="text-xl font-bold text-slate-500">Customers List</h1>
                 <Link href="/customers/create">
                 <div
                     class="rounded-lg text-white text-center bg-green-500 hover:bg-green-400 transition duration-200 shadow px-3 py-1">
-                    Müşteri Ekle
+                    Add Customer
                 </div>
                 </Link>
             </div>
 
             <div class="grid grid-cols-5 items-center justify-center py-2 px-10 rounded-t-xl bg-slate-300">
-                <span class="col-span-2 font-semibold text-slate-500">Ad Soyad</span>
+                <span class="col-span-2 font-semibold text-slate-500">Name Surname</span>
                 <span class="col-span-1 font-semibold text-slate-500">ID</span>
             </div>
 

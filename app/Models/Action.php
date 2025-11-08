@@ -9,13 +9,10 @@ class Action extends Model
 {
     use HasFactory;
 
-    protected $hidden = [
-        'debt',
-    ];
-
     protected $fillable = [
         'debt_id',
         'customer_id',
+        'type',
         'description',
         'action_date',
     ];
@@ -25,7 +22,8 @@ class Action extends Model
         return $this->belongsTo(Debt::class);
     }
 
-
-
-
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
 }

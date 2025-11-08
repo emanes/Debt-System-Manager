@@ -10,10 +10,10 @@
 </template>
 
 <script setup>
-import { usePage } from '@inertiajs/vue3';
-import Navbar from '../Components/Navbar.vue';
-import Sidebar from '@/Components/Sidebar.vue';
-import FlashMessageCard from '../Components/FlashMessageCard.vue';
+    import { usePage } from '@inertiajs/vue3';
+    import Navbar from '../Components/Navbar.vue';
+    import Sidebar from '@/Components/Sidebar.vue';
+    import FlashMessageCard from '../Components/FlashMessageCard.vue';
 
-const page = usePage();
+    const page = usePage();
 </script>
